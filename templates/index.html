@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpdesk IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo">Helpdesk IA</div>
+</div>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="menu-item ativo" onclick="location.reload()">🏠 Dashboard</div>
+        <div class="menu-item" onclick="abrirChat()">💬 Chat IA</div>
+    </aside>
+
+    <main class="content">
+
+        <div class="welcome-card" id="dashboard-content">
+            <h2>Olá👋</h2>
+            <p>Portal de suporte técnico com assistente de IA para empresas de TI.</p>
+
+            <button class="btn-secundario" onclick="abrirChat()">
+                Iniciar Chat IA
+            </button>
+        </div>
+
+        <div class="chat-content" id="chat-content" style="display:none;">
+
+            <div class="chat-header">
+                <h1>💬 Chat IA</h1>
+                <p>Assistente virtual para suporte técnico de TI</p>
+            </div>
+
+            <div class="chat-container">
+                <div class="chat-box" id="chat-box">
+                    <div class="mensagem-bot">
+                        Olá! Sou o assistente virtual de suporte técnico. Como posso ajudar?
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" id="mensagem" placeholder="Digite sua mensagem...">
+                    <button onclick="enviarMensagem()">Enviar</button>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+function abrirChat(){
+    document.getElementById('dashboard-content').style.display='none';
+    document.getElementById('chat-content').style.display='block';
+}
+</script>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>

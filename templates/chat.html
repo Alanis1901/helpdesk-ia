@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat IA - Helpdesk</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="logo">Helpdesk IA</div>
+        <div class="usuario">Alanis</div>
+    </div>
+
+    <div class="chat-page">
+
+        <div class="chat-header">
+            <h1>💬 Chat IA</h1>
+            <p>Suporte técnico inteligente</p>
+        </div>
+
+        <div class="chat-container">
+
+            <div class="chat-box" id="chat-box">
+                <div class="mensagem-bot">
+                    Olá! Sou o assistente virtual. Como posso ajudar você?
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="mensagem" placeholder="Digite sua mensagem...">
+                <button onclick="enviarMensagem()">Enviar</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>
